@@ -54,9 +54,20 @@ class MainActivity : Activity() {
         })
         grid = GridLayout(this).apply { columnCount = 4; useDefaultMargins = false }
         root.addView(grid, LinearLayout.LayoutParams(-1, 0, 1f))
+        val controlButton = TextView(this).apply {
+            text = "☷   CONTROL CENTRE"
+            gravity = Gravity.CENTER
+            textSize = 14f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Color.WHITE)
+            background = GradientDrawable().apply { setColor(0x44FFFFFF); cornerRadius = dp(22).toFloat(); setStroke(dp(1), 0x77FFFFFF) }
+            setPadding(dp(14), dp(13), dp(14), dp(13))
+            setOnClickListener { showControlCentre() }
+        }
+        root.addView(controlButton, LinearLayout.LayoutParams(-1, dp(48)))
         root.addView(TextView(this).apply {
             text = "Designed by RONAK  •  iOS-inspired Android launcher"; gravity = Gravity.CENTER; textSize = 11f; setTextColor(0xDDFFFFFF.toInt())
-            setPadding(0, dp(10), 0, dp(8))
+            setPadding(0, dp(8), 0, dp(4))
         })
         setContentView(root)
         loadApps()
@@ -92,6 +103,74 @@ class MainActivity : Activity() {
             grid.addView(item, GridLayout.LayoutParams().apply { width = 0; columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f) })
         }
         if (shown.isEmpty()) grid.addView(TextView(this).apply { text = "No apps found"; setTextColor(Color.WHITE) })
+    }
+
+
+    private fun showControlCentre() {
+        val panel = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(18), dp(18), dp(18))
+            background = GradientDrawable().apply {
+                setColor(Color.rgb(29, 38, 62))
+                cornerRadius = dp(28).toFloat()
+            }
+        }
+        panel.addView(TextView(this).apply {
+            text = "Control Centre"
+            textSize = 23f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Color.WHITE)
+            setPadding(0, 0, 0, dp(12))
+        })
+        panel.addView(TextView(this).apply {
+            text = "Shortcuts open Android's own settings panels. System switches are controlled by Android."
+            textSize = 12f
+            setTextColor(0xFFCFD8EA.toInt())
+            setPadding(0, 0, 0, dp(14))
+        })
+        val rows = listOf(
+            "Wi-Fi" to android.provider.Settings.Panel.ACTION_WIFI,
+            "Bluetooth" to android.provider.Settings.Panel.ACTION_BLUETOOTH,
+            "Internet" to android.provider.Settings.ACTION_WIRELESS_SETTINGS,
+            "Airplane mode" to android.provider.Settings.ACTION_AIRPLANE_MODE_SETTINGS,
+            "Display / brightness" to android.provider.Settings.ACTION_DISPLAY_SETTINGS,
+            "Sound" to android.provider.Settings.ACTION_SOUND_SETTINGS,
+            "Battery" to android.provider.Settings.ACTION_BATTERY_SAVER_SETTINGS,
+            "All settings" to android.provider.Settings.ACTION_SETTINGS
+        )
+        val gridPanel = GridLayout(this).apply { columnCount = 2 }
+        rows.forEach { item ->
+            val tile = TextView(this).apply {
+                text = "●  " + item.first
+                textSize = 14f
+                gravity = Gravity.CENTER
+                setTextColor(Color.WHITE)
+                background = GradientDrawable().apply {
+                    setColor(0xFF465777.toInt())
+                    cornerRadius = dp(18).toFloat()
+                    setStroke(dp(1), 0xFF7185AA.toInt())
+                }
+                setPadding(dp(8), dp(18), dp(8), dp(18))
+                setOnClickListener {
+                    try {
+                        startActivity(Intent(item.second))
+                    } catch (_: Exception) {
+                        startActivity(Intent(android.provider.Settings.ACTION_SETTINGS))
+                    }
+                }
+            }
+            val lp = GridLayout.LayoutParams().apply {
+                width = 0
+                columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f)
+                setMargins(dp(4), dp(4), dp(4), dp(4))
+            }
+            gridPanel.addView(tile, lp)
+        }
+        panel.addView(gridPanel)
+        android.app.AlertDialog.Builder(this)
+            .setView(panel)
+            .setNegativeButton("Close", null)
+            .show()
     }
 
     private fun greeting(): String = when (java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)) {

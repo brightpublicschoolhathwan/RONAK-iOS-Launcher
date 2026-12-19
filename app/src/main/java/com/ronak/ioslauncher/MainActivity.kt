@@ -43,7 +43,7 @@ class MainActivity : Activity() {
             setPadding(0, dp(12), 0, dp(12))
         })
         search = EditText(this).apply {
-            hint = "Search apps"; textSize = 15f; singleLine = true; setTextColor(Color.WHITE); setHintTextColor(0xCCFFFFFF.toInt())
+            hint = "Search apps"; textSize = 15f; isSingleLine = true; setTextColor(Color.WHITE); setHintTextColor(0xCCFFFFFF.toInt())
             setPadding(dp(16), 0, dp(16), 0)
             background = GradientDrawable().apply { setColor(0x33FFFFFF); cornerRadius = dp(24).toFloat(); setStroke(dp(1), 0x66FFFFFF) }
         }
@@ -130,7 +130,7 @@ class MainActivity : Activity() {
         })
         val rows = listOf(
             "Wi-Fi" to android.provider.Settings.Panel.ACTION_WIFI,
-            "Bluetooth" to android.provider.Settings.Panel.ACTION_BLUETOOTH,
+            "Bluetooth" to android.provider.Settings.ACTION_BLUETOOTH_SETTINGS,
             "Internet" to android.provider.Settings.ACTION_WIRELESS_SETTINGS,
             "Airplane mode" to android.provider.Settings.ACTION_AIRPLANE_MODE_SETTINGS,
             "Display / brightness" to android.provider.Settings.ACTION_DISPLAY_SETTINGS,
